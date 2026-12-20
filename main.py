@@ -2,6 +2,8 @@
 """Write one self-incriminating bug-report subject line to /output/entry.txt.
 
 Deterministic, pure standard library, no network or model calls.
+The joke: the reporter blames the confirmation pop-up for believing
+their own Yes, which is exactly what it was built to do.
 """
 
 import os
@@ -13,6 +15,7 @@ LINE = (
 
 
 def main() -> None:
+    # Prefer the grader's /output; fall back beside this file locally.
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
